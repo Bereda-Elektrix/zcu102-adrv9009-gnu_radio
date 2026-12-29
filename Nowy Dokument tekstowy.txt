@@ -1,0 +1,17 @@
+@echo off
+title ADRV9009 - Analizator RX1 RX2
+
+set "NOTEBOOK="C:\Users\a.bereda2\Desktop\adi_python\01_ADRV9009_analizator_RX1_RX2_python.ipynb"
+
+if not exist "%NOTEBOOK%" (
+    echo.
+    echo BLAD: Nie znaleziono notebooka:
+    echo "%NOTEBOOK%"
+    echo.
+    pause
+    exit /b 1
+)
+
+start "" code "%NOTEBOOK%"
+
+exit
