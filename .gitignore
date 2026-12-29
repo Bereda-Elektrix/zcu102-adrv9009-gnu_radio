@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Tworzone przez notatniki
+signals.db
+*.wav

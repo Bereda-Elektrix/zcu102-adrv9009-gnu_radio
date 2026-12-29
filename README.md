@@ -52,6 +52,7 @@ These need no GNU Radio.
 | `02_ADRV9009_odbiornik_FM_python.ipynb` | FM receiver: channel selection, demodulation, audio playback and WAV export |
 | `03_ADRV9009_przemiatacz_python.ipynb` | Frequency sweep with a joined spectrum, peak list and export to NPZ and CSV |
 | `ADRV9009_DOA_Live_Tracker.ipynb` | Direction of arrival from the phase difference between two antennas 6 cm apart |
+| `gnu radio_fpga/pokaz 2.ipynb` | Signal feature extraction with correlation, PCA and clustering |
 
 The remaining scripts are short examples: reading samples, plotting an FFT, configuring the DDS and showing the effect of decimation without a filter.
 
@@ -92,5 +93,4 @@ Run one program at a time, because they share the same receive buffers. The inte
 - Power levels are relative, not in dBm. Absolute values need a calibrated signal path
 - Phase and delay results include the difference between the two cables and receivers until you calibrate it out
 - In the FM flowgraph, the listening channel is fixed at 13 MHz below the LO. The strongest-station display does not retune it
-- `test-szum.py` and `pomiaryy.m` are unfinished and do not run
-- `gnu radio_fpga/adrrv9009_source.py` is a flowgraph saved with the wrong extension. Use the `.grc` file instead
+- `test-szum.py` is unfinished and does not run
