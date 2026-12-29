@@ -72,20 +72,20 @@ pip install pyadi-iio numpy scipy matplotlib pandas jupyter
 **Steps**
 
 1. Set the board address. Most files use `ip:169.254.59.68`; the direction-of-arrival notebook uses `ip:192.168.1.10`.
-2. Set the LO before starting the dashboard, the FM receiver flowgraph or the direction-of-arrival notebook:
+2. Set the LO before starting the dashboard:
 
    ```python
    import adi
    sdr = adi.adrv9009(uri="ip:169.254.59.68")
-   sdr.trx_lo = 2_400_000_000   # use 112_000_000 for the FM flowgraph
+   sdr.trx_lo = 2_400_000_000
    ```
 
-   The dashboard does not tune the radio. Its `lo_freq_mhz` variable is used only to calculate the displayed frequency, so it must match the real LO. The sweeping receiver tunes the LO itself.
+   The dashboard does not tune the radio. Its `lo_freq_mhz` variable is used only to calculate the displayed frequency, so it must match the real LO. The sweeping receiver, the FM receiver and the direction-of-arrival notebook tune the LO themselves.
 3. Open a flowgraph in GNU Radio Companion and run it, or start the generated script with Python.
 
 Run one program at a time, because they share the same receive buffers. The interface and comments are mostly in Polish.
 
-> **Transmitting:** `nadajiodbierz.grc`, `test.py`, `dds.py` and parts of `zagłuszanie.ipynb` turn on the transmitter. Connect TX to RX with a cable and a suitable attenuator, or work in a shielded enclosure. Do not transmit over the air without a licence for that band.
+> **Transmitting:** `nadajiodbierz.grc`, `test.py`, `dds.py` and parts of `zagłuszanie.ipynb` turn on the transmitter. Connect TX to RX with a cable and a suitable attenuator, or work in a shielded enclosure. Do not transmit over the air without a licence for that band. The transmit tests in this repository were carried out inside a Faraday cage.
 
 ## Limitations
 

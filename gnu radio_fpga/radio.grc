@@ -242,12 +242,12 @@ blocks:
       \ = float(lo_freq)\n        self.snr_threshold = float(snr_threshold)\n\n  \
       \      self.sdr = None\n\n        try:\n            print(\"Laczenie z ADRV9009...\"\
       )\n\n            self.sdr = adi.adrv9009(\n                uri=\"ip:169.254.59.68\"\
-      \n            )\n\n            self.sdr.rx_lo = int(self.lo_freq)\n\n      \
+      \n            )\n\n            self.sdr.trx_lo = int(self.lo_freq)\n\n      \
       \      print(\n                f\"RX LO ustawione na {self.lo_freq/1e6:.3f}\
       \ MHz\"\n            )\n\n        except Exception as e:\n            print(\"\
       BLAD INICJALIZACJI SDR:\")\n            print(e)\n\n    def set_lo_freq(self,\
       \ lo_freq):\n\n        self.lo_freq = float(lo_freq)\n\n        if self.sdr\
-      \ is not None:\n            try:\n                self.sdr.rx_lo = int(self.lo_freq)\n\
+      \ is not None:\n            try:\n                self.sdr.trx_lo = int(self.lo_freq)\n\
       \n                print(\n                    f\"NOWE RX LO = {self.lo_freq/1e6:.3f}\
       \ MHz\"\n                )\n\n            except Exception as e:\n         \
       \       print(\"BLAD ZMIANY LO:\")\n                print(e)\n\n    def work(self,\

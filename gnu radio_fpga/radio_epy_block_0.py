@@ -41,7 +41,7 @@ class blk(gr.sync_block):
                 uri="ip:169.254.59.68"
             )
 
-            self.sdr.rx_lo = int(self.lo_freq)
+            self.sdr.trx_lo = int(self.lo_freq)
 
             print(
                 f"RX LO ustawione na {self.lo_freq/1e6:.3f} MHz"
@@ -57,7 +57,7 @@ class blk(gr.sync_block):
 
         if self.sdr is not None:
             try:
-                self.sdr.rx_lo = int(self.lo_freq)
+                self.sdr.trx_lo = int(self.lo_freq)
 
                 print(
                     f"NOWE RX LO = {self.lo_freq/1e6:.3f} MHz"
