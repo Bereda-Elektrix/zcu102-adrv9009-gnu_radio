@@ -1,0 +1,1 @@
+start "" "C:\Users\a.bereda2\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\radioconda\GNU Radio Companion.lnk"

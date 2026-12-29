@@ -1,0 +1,951 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: przemiatacz
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Not titled yet
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: int(1000e6 + step*100e6)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [616, 40.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '40000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 12]
+    rotation: 0
+    state: enabled
+- name: step
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: step
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '1'
+    stop: '49'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [432, 16.0]
+    rotation: 0
+    state: enabled
+- name: sweep_enable
+  id: variable_qtgui_toggle_button_msg
+  parameters:
+    comment: ''
+    gui_hint: ''
+    initPressed: 'False'
+    label: "Zbieranie pr\xF3bek"
+    outputmsgname: value
+    pressBackgroundColor: default
+    pressFontColor: default
+    pressed: 'True'
+    relBackgroundColor: default
+    relFontColor: default
+    released: 'False'
+    type: int
+    value: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [104, 808.0]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_mag_squared_0
+  id: blocks_complex_to_mag_squared
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1024'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1576, 600.0]
+    rotation: 0
+    state: enabled
+- name: blocks_float_to_complex_0
+  id: blocks_float_to_complex
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 600.0]
+    rotation: 0
+    state: enabled
+- name: blocks_message_debug_0
+  id: blocks_message_debug
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    en_uvec: 'True'
+    log_level: info
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [712, 824.0]
+    rotation: 0
+    state: enabled
+- name: blocks_message_strobe_0
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.intern("tick")
+    period: '200'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [216, 1048.0]
+    rotation: 0
+    state: enabled
+- name: blocks_nlog10_ff_0
+  id: blocks_nlog10_ff
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    k: '-60.2'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n: '10'
+    vlen: '1024'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1776, 584.0]
+    rotation: 0
+    state: enabled
+- name: blocks_short_to_float_0
+  id: blocks_short_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [352, 576.0]
+    rotation: 0
+    state: enabled
+- name: blocks_short_to_float_0_0
+  id: blocks_short_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 632.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_0
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: '1024'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [952, 608.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nEmbedded Python Blocks:\n\nEach time this file is saved,\
+      \ GRC will instantiate the first class it finds\nto get ports and parameters\
+      \ of your block. The arguments to __init__  will\nbe the parameters. All of\
+      \ them are required to have default values!\n\"\"\"\n\nimport threading\n\n\
+      import pmt\nfrom gnuradio import gr\n\n\nclass blk(gr.basic_block):\n    \"\"\
+      \"\n    Automatyczne przestrajanie TRX_LO w ADRV9009.\n\n    Wej\u015Bcie wiadomo\u015B\
+      ciowe:\n        tick\n\n    Wyj\u015Bcie wiadomo\u015Bciowe:\n        freq\n\
+      \n    Gdy enable=False:\n        tick jest ignorowany i LO pozostaje bez zmian.\n\
+      \    \"\"\"\n\n    def __init__(\n        self,\n        start_freq=1020000000,\n\
+      \        stop_freq=5980000000,\n        step_freq=40000000,\n        enable=True\n\
+      \    ):\n        gr.basic_block.__init__(\n            self,\n            name=\"\
+      ADRV9009 LO Sweep\",\n            in_sig=None,\n            out_sig=None\n \
+      \       )\n\n        self.start_freq = int(start_freq)\n        self.stop_freq\
+      \ = int(stop_freq)\n        self.step_freq = int(step_freq)\n        self.enable\
+      \ = bool(enable)\n\n        if self.step_freq <= 0:\n            raise ValueError(\n\
+      \                \"step_freq musi byc wieksze od zera\"\n            )\n\n \
+      \       if self.start_freq > self.stop_freq:\n            raise ValueError(\n\
+      \                \"start_freq nie moze byc wieksze od stop_freq\"\n        \
+      \    )\n\n        self.freq = self.start_freq\n\n        # Chroni zmienne przed\
+      \ jednoczesnym dost\u0119pem\n        # z przycisku GUI i obs\u0142ugi wiadomo\u015B\
+      ci tick.\n        self.lock = threading.Lock()\n\n        # Port wej\u015Bciowy\
+      \ wiadomo\u015Bci\n        self.message_port_register_in(\n            pmt.intern(\"\
+      tick\")\n        )\n\n        self.set_msg_handler(\n            pmt.intern(\"\
+      tick\"),\n            self.handle_tick\n        )\n\n        # Port wyj\u015B\
+      ciowy wiadomo\u015Bci\n        self.message_port_register_out(\n           \
+      \ pmt.intern(\"freq\")\n        )\n\n        print(\n            \"ADRV9009\
+      \ LO Sweep uruchomiony: \"\n            \"{:.3f} GHz -> {:.3f} GHz, krok {:.1f}\
+      \ MHz\".format(\n                self.start_freq / 1e9,\n                self.stop_freq\
+      \ / 1e9,\n                self.step_freq / 1e6\n            ),\n           \
+      \ flush=True\n        )\n\n    def set_enable(self, enable):\n        \"\"\"\
+      \n        Setter wywo\u0142ywany automatycznie po zmianie\n        warto\u015B\
+      ci QT GUI Toggle Button.\n        \"\"\"\n\n        with self.lock:\n      \
+      \      self.enable = bool(enable)\n\n        print(\n            \"ADRV9009\
+      \ LO Sweep: {}\".format(\n                \"WLACZONY\" if self.enable else \"\
+      ZATRZYMANY\"\n            ),\n            flush=True\n        )\n\n    def get_enable(self):\n\
+      \        return self.enable\n\n    def set_start_freq(self, start_freq):\n \
+      \       \"\"\"\n        Opcjonalny setter umo\u017Cliwiaj\u0105cy zmian\u0119\
+      \ pocz\u0105tku\n        sweepu podczas dzia\u0142ania flowgraphu.\n       \
+      \ \"\"\"\n\n        with self.lock:\n            self.start_freq = int(start_freq)\n\
+      \            self.freq = self.start_freq\n\n    def set_stop_freq(self, stop_freq):\n\
+      \        self.stop_freq = int(stop_freq)\n\n    def set_step_freq(self, step_freq):\n\
+      \        step_freq = int(step_freq)\n\n        if step_freq <= 0:\n        \
+      \    raise ValueError(\n                \"step_freq musi byc wieksze od zera\"\
+      \n            )\n\n        self.step_freq = step_freq\n\n    def handle_tick(self,\
+      \ msg):\n        \"\"\"\n        Wywo\u0142ywane po ka\u017Cdym komunikacie\
+      \ Message Strobe.\n        \"\"\"\n\n        with self.lock:\n            #\
+      \ Je\u015Bli przycisk Enable jest wy\u0142\u0105czony,\n            # nie wysy\u0142\
+      amy cz\u0119stotliwo\u015Bci i nie zwi\u0119kszamy licznika.\n            if\
+      \ not self.enable:\n                return\n\n            current_freq = self.freq\n\
+      \n            # Nast\u0119pna cz\u0119stotliwo\u015B\u0107.\n            self.freq\
+      \ += self.step_freq\n\n            # Po osi\u0105gni\u0119ciu ko\u0144ca wracamy\
+      \ na pocz\u0105tek.\n            if self.freq > self.stop_freq:\n          \
+      \      self.freq = self.start_freq\n\n        # S\u0142ownik wymagany przez\
+      \ IIO Attribute Sink:\n        # frequency -> \"1020000000\"\n        command\
+      \ = pmt.make_dict()\n\n        command = pmt.dict_add(\n            command,\n\
+      \            pmt.intern(\"frequency\"),\n            pmt.intern(str(current_freq))\n\
+      \        )\n\n        # Jedna wiadomo\u015B\u0107 trafia jednocze\u015Bnie do:\n\
+      \        # 1. IIO Attribute Sink\n        # 2. Swept Spectrum Stitcher\n   \
+      \     # 3. opcjonalnie Message Debug\n        self.message_port_pub(\n     \
+      \       pmt.intern(\"freq\"),\n            command\n        )\n\n        print(\n\
+      \            \"Ustawiam TRX_LO: {} Hz ({:.3f} GHz)\".format(\n             \
+      \   current_freq,\n                current_freq / 1e9\n            ),\n    \
+      \        flush=True\n        )"
+    affinity: ''
+    alias: ''
+    comment: ''
+    enable: sweep_enable
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    start_freq: '1020000000'
+    step_freq: '40000000'
+    stop_freq: '5980000000'
+  states:
+    _io_cache: "('ADRV9009 LO Sweep', 'blk', [('start_freq', '1020000000'), ('stop_freq',\
+      \ '5980000000'), ('step_freq', '40000000'), ('enable', 'True')], [('tick', 'message',\
+      \ 1)], [('freq', 'message', 1)], '\\n    Automatyczne przestrajanie TRX_LO w\
+      \ ADRV9009.\\n\\n    Wej\u015Bcie wiadomo\u015Bciowe:\\n        tick\\n\\n \
+      \   Wyj\u015Bcie wiadomo\u015Bciowe:\\n        freq\\n\\n    Gdy enable=False:\\\
+      n        tick jest ignorowany i LO pozostaje bez zmian.\\n    ', ['enable',\
+      \ 'start_freq', 'step_freq', 'stop_freq'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [504, 1032.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    _source_code: "import threading\n\nimport numpy as np\nimport pmt\n\nfrom gnuradio\
+      \ import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"\n    Realtime Spectrum\
+      \ Stitcher dla ADRV9009.\n\n    Wejscie strumieniowe:\n        float[fft_size]\n\
+      \        Jeden fragment FFT po przeliczeniu na dB.\n\n    Wejscie wiadomosciowe:\n\
+      \        lo\n        Slownik PMT:\n        {\"frequency\": \"1020000000\"}\n\
+      \n    Wyjscie 0:\n        Sklejone widmo calego zakresu.\n\n    Wyjscie 1:\n\
+      \        Znacznik aktualnej pozycji przestrajania.\n\n    Stany:\n        IDLE\n\
+      \            Oczekiwanie na pierwsza czestotliwosc LO.\n\n        SETTLING\n\
+      \            LO zostalo zmienione.\n            Ramki FFT sa odrzucane.\n\n\
+      \        COLLECTING\n            LO jest stabilne.\n            Ramki FFT sa\
+      \ zbierane i usredniane.\n\n        HOLD\n            Fragment zostal zapisany.\n\
+      \            Blok czeka na nastepne LO.\n    \"\"\"\n\n    def __init__(\n \
+      \       self,\n        fft_size=1024,\n        start_lo=1020000000,\n      \
+      \  stop_lo=5980000000,\n        lo_step=40000000,\n        discard_frames=10,\n\
+      \        average_frames=20,\n        enable=True,\n        initial_level=-140.0,\n\
+      \        cursor_level=10.0,\n        cursor_width=8\n    ):\n        # =====================================================\n\
+      \        # PARAMETRY\n        # =====================================================\n\
+      \n        self.fft_size = int(fft_size)\n\n        self.start_lo = int(start_lo)\n\
+      \        self.stop_lo = int(stop_lo)\n        self.lo_step = int(lo_step)\n\n\
+      \        self.discard_frames = int(discard_frames)\n        self.average_frames\
+      \ = int(average_frames)\n\n        self.enable = bool(enable)\n\n        self.initial_level\
+      \ = float(initial_level)\n        self.cursor_level = float(cursor_level)\n\
+      \        self.cursor_width = int(cursor_width)\n\n        # =====================================================\n\
+      \        # KONTROLA PARAMETROW\n        # =====================================================\n\
+      \n        if self.fft_size <= 0:\n            raise ValueError(\n          \
+      \      \"fft_size musi byc wieksze od zera\"\n            )\n\n        if self.lo_step\
+      \ <= 0:\n            raise ValueError(\n                \"lo_step musi byc wieksze\
+      \ od zera\"\n            )\n\n        if self.stop_lo < self.start_lo:\n   \
+      \         raise ValueError(\n                \"stop_lo musi byc wieksze lub\
+      \ rowne start_lo\"\n            )\n\n        if self.discard_frames < 0:\n \
+      \           raise ValueError(\n                \"discard_frames nie moze byc\
+      \ ujemne\"\n            )\n\n        if self.average_frames <= 0:\n        \
+      \    raise ValueError(\n                \"average_frames musi byc wieksze od\
+      \ zera\"\n            )\n\n        if self.cursor_width < 1:\n            self.cursor_width\
+      \ = 1\n\n        # =====================================================\n \
+      \       # ROZMIAR PELNEGO WIDMA\n        # =====================================================\n\
+      \n        self.num_segments = (\n            (self.stop_lo - self.start_lo)\n\
+      \            // self.lo_step\n        ) + 1\n\n        self.total_bins = (\n\
+      \            self.num_segments\n            * self.fft_size\n        )\n\n \
+      \       # =====================================================\n        # INICJALIZACJA\
+      \ BLOKU GNU RADIO\n        # =====================================================\n\
+      \n        gr.sync_block.__init__(\n            self,\n            name=\"Realtime\
+      \ Spectrum Stitcher\",\n            in_sig=[\n                (np.float32, self.fft_size)\n\
+      \            ],\n            out_sig=[\n                (np.float32, self.total_bins),\n\
+      \                (np.float32, self.total_bins)\n            ]\n        )\n\n\
+      \        # =====================================================\n        #\
+      \ BUFORY WYJSCIOWE\n        # =====================================================\n\
+      \n        # Pelny wykres od 1 do 6 GHz.\n        self.spectrum = np.full(\n\
+      \            self.total_bins,\n            self.initial_level,\n           \
+      \ dtype=np.float32\n        )\n\n        # Znacznik aktualnego przestrajania.\n\
+      \        self.cursor = np.full(\n            self.total_bins,\n            self.initial_level,\n\
+      \            dtype=np.float32\n        )\n\n        # Akumulator ramek FFT.\n\
+      \        self.accumulator = np.zeros(\n            self.fft_size,\n        \
+      \    dtype=np.float64\n        )\n\n        # Informacja, ktore segmenty zostaly\
+      \ juz zmierzone.\n        self.segment_ready = np.zeros(\n            self.num_segments,\n\
+      \            dtype=np.bool_\n        )\n\n        # =====================================================\n\
+      \        # STAN POMIARU\n        # =====================================================\n\
+      \n        self.current_lo = self.start_lo\n        self.current_segment = 0\n\
+      \        self.previous_segment = -1\n\n        self.state = \"IDLE\"\n\n   \
+      \     self.settle_counter = 0\n        self.collect_counter = 0\n\n        self.completed_sweeps\
+      \ = 0\n\n        # Blokada dostepu z work() i handle_lo().\n        self.lock\
+      \ = threading.RLock()\n\n        # =====================================================\n\
+      \        # PORT WIADOMOSCIOWY LO\n        # =====================================================\n\
+      \n        self.message_port_register_in(\n            pmt.intern(\"lo\")\n \
+      \       )\n\n        self.set_msg_handler(\n            pmt.intern(\"lo\"),\n\
+      \            self.handle_lo\n        )\n\n        print(\n            \"Realtime\
+      \ Spectrum Stitcher uruchomiony\",\n            flush=True\n        )\n\n  \
+      \      print(\n            \"Segmenty: {}, FFT: {}, wyjscie: {} punktow\".format(\n\
+      \                self.num_segments,\n                self.fft_size,\n      \
+      \          self.total_bins\n            ),\n            flush=True\n       \
+      \ )\n\n        print(\n            \"Zakres: {:.3f} GHz -> {:.3f} GHz, krok\
+      \ {:.1f} MHz\".format(\n                self.start_lo / 1e9,\n             \
+      \   self.stop_lo / 1e9,\n                self.lo_step / 1e6\n            ),\n\
+      \            flush=True\n        )\n\n    # =========================================================\n\
+      \    # STEROWANIE ENABLE\n    # =========================================================\n\
+      \n    def set_enable(self, enable):\n        \"\"\"\n        Sterowanie z QT\
+      \ GUI Toggle Button.\n        \"\"\"\n\n        with self.lock:\n          \
+      \  self.enable = bool(enable)\n\n            if not self.enable:\n         \
+      \       # Zatrzymanie zbierania bez kasowania wykresu.\n                self.state\
+      \ = \"IDLE\"\n\n                self.settle_counter = 0\n                self.collect_counter\
+      \ = 0\n\n                self.accumulator.fill(0.0)\n                self.hide_cursor()\n\
+      \n        print(\n            \"Realtime Spectrum Stitcher: {}\".format(\n \
+      \               \"WLACZONY\"\n                if self.enable\n             \
+      \   else \"ZATRZYMANY\"\n            ),\n            flush=True\n        )\n\
+      \n    def get_enable(self):\n        return self.enable\n\n    # =========================================================\n\
+      \    # SETTERY OPCJONALNE\n    # =========================================================\n\
+      \n    def set_discard_frames(self, discard_frames):\n        value = int(discard_frames)\n\
+      \n        if value < 0:\n            raise ValueError(\n                \"discard_frames\
+      \ nie moze byc ujemne\"\n            )\n\n        with self.lock:\n        \
+      \    self.discard_frames = value\n\n    def set_average_frames(self, average_frames):\n\
+      \        value = int(average_frames)\n\n        if value <= 0:\n           \
+      \ raise ValueError(\n                \"average_frames musi byc wieksze od zera\"\
+      \n            )\n\n        with self.lock:\n            self.average_frames\
+      \ = value\n\n    def set_cursor_level(self, cursor_level):\n        with self.lock:\n\
+      \            self.cursor_level = float(cursor_level)\n\n    def set_cursor_width(self,\
+      \ cursor_width):\n        value = int(cursor_width)\n\n        if value < 1:\n\
+      \            value = 1\n\n        with self.lock:\n            self.cursor_width\
+      \ = value\n\n    # =========================================================\n\
+      \    # CZYSZCZENIE WIDMA\n    # =========================================================\n\
+      \n    def clear_spectrum(self):\n        \"\"\"\n        Czysci pelny wykres\
+      \ i zatrzymuje biezacy pomiar.\n        \"\"\"\n\n        with self.lock:\n\
+      \            self.spectrum.fill(self.initial_level)\n            self.cursor.fill(self.initial_level)\n\
+      \            self.segment_ready.fill(False)\n\n            self.accumulator.fill(0.0)\n\
+      \n            self.current_segment = 0\n            self.previous_segment =\
+      \ -1\n\n            self.settle_counter = 0\n            self.collect_counter\
+      \ = 0\n\n            self.state = \"IDLE\"\n\n        print(\n            \"\
+      Stitcher: wyczyszczono pelne widmo\",\n            flush=True\n        )\n\n\
+      \    # =========================================================\n    # ODCZYT\
+      \ CZESTOTLIWOSCI Z PMT\n    # =========================================================\n\
+      \n    def read_frequency(self, msg):\n        \"\"\"\n        Odczytuje wartosc\
+      \ 'frequency' ze slownika PMT.\n        \"\"\"\n\n        if not pmt.is_dict(msg):\n\
+      \            print(\n                \"Stitcher: wiadomosc LO nie jest slownikiem\"\
+      ,\n                flush=True\n            )\n            return None\n\n  \
+      \      value = pmt.dict_ref(\n            msg,\n            pmt.intern(\"frequency\"\
+      ),\n            pmt.PMT_NIL\n        )\n\n        if pmt.eq(value, pmt.PMT_NIL):\n\
+      \            print(\n                \"Stitcher: brak klucza frequency\",\n\
+      \                flush=True\n            )\n            return None\n\n    \
+      \    try:\n            if pmt.is_symbol(value):\n                return int(\n\
+      \                    pmt.symbol_to_string(value)\n                )\n\n    \
+      \        if pmt.is_integer(value):\n                return int(\n          \
+      \          pmt.to_long(value)\n                )\n\n            if pmt.is_real(value):\n\
+      \                return int(\n                    pmt.to_double(value)\n   \
+      \             )\n\n        except Exception as error:\n            print(\n\
+      \                \"Stitcher: blad frequency: {}\".format(\n                \
+      \    error\n                ),\n                flush=True\n            )\n\n\
+      \            return None\n\n        print(\n            \"Stitcher: nieobslugiwany\
+      \ typ frequency\",\n            flush=True\n        )\n\n        return None\n\
+      \n    # =========================================================\n    # ZAMIANA\
+      \ CZESTOTLIWOSCI NA SEGMENT\n    # =========================================================\n\
+      \n    def frequency_to_segment(self, frequency):\n        segment_float = (\n\
+      \            frequency - self.start_lo\n        ) / float(self.lo_step)\n\n\
+      \        segment = int(\n            round(segment_float)\n        )\n\n   \
+      \     if segment < 0:\n            return None\n\n        if segment >= self.num_segments:\n\
+      \            return None\n\n        expected_frequency = (\n            self.start_lo\n\
+      \            + segment * self.lo_step\n        )\n\n        difference = abs(\n\
+      \            frequency - expected_frequency\n        )\n\n        if difference\
+      \ > 1:\n            print(\n                \"Stitcher: LO {} Hz nie pasuje\
+      \ do siatki. \"\n                \"Oczekiwano {} Hz.\".format(\n           \
+      \         frequency,\n                    expected_frequency\n             \
+      \   ),\n                flush=True\n            )\n\n        return segment\n\
+      \n    # =========================================================\n    # ZNACZNIK\
+      \ PRZESTRAJANIA\n    # =========================================================\n\
+      \n    def show_cursor(self, segment):\n        \"\"\"\n        Pokazuje pionowy\
+      \ znacznik podczas SETTLING.\n\n        Gdy znacznik jest widoczny:\n      \
+      \  - LO jest przestrajane,\n        - ramki FFT sa odrzucane,\n        - dane\
+      \ nie sa zapisywane.\n        \"\"\"\n\n        self.cursor.fill(self.initial_level)\n\
+      \n        center_bin = (\n            segment * self.fft_size\n            +\
+      \ self.fft_size // 2\n        )\n\n        half_width = (\n            self.cursor_width\
+      \ // 2\n        )\n\n        start_bin = max(\n            0,\n            center_bin\
+      \ - half_width\n        )\n\n        stop_bin = min(\n            self.total_bins,\n\
+      \            center_bin + half_width + 1\n        )\n\n        self.cursor[\n\
+      \            start_bin:stop_bin\n        ] = self.cursor_level\n\n    def hide_cursor(self):\n\
+      \        \"\"\"\n        Ukrywa znacznik podczas odbierania FFT.\n        \"\
+      \"\"\n\n        self.cursor.fill(\n            self.initial_level\n        )\n\
+      \n    # =========================================================\n    # ROZPOCZECIE\
+      \ NOWEGO SWEEPU\n    # =========================================================\n\
+      \n    def start_new_sweep(self):\n        \"\"\"\n        Nowy sweep zast\u0119\
+      puje poprzedni od lewej do prawej.\n\n        Stary wykres nie jest od razu\
+      \ kasowany.\n        Dzi\u0119ki temu nie pojawia si\u0119 pusta prawa strona.\n\
+      \        \"\"\"\n\n        self.completed_sweeps += 1\n        self.segment_ready.fill(False)\n\
+      \n        print(\n            \"SWEEP {} UKONCZONY. \"\n            \"ROZPOCZYNAM\
+      \ SWEEP {}.\".format(\n                self.completed_sweeps,\n            \
+      \    self.completed_sweeps + 1\n            ),\n            flush=True\n   \
+      \     )\n\n    # =========================================================\n\
+      \    # OBSLUGA NOWEGO LO\n    # =========================================================\n\
+      \n    def handle_lo(self, msg):\n        \"\"\"\n        Po otrzymaniu nowej\
+      \ cz\u0119stotliwo\u015Bci:\n\n        1. Ko\u0144czy poprzednie zbieranie.\n\
+      \        2. Ustawia aktualny segment.\n        3. Pokazuje znacznik.\n     \
+      \   4. Przechodzi do SETTLING.\n        5. Odrzuca kolejne ramki FFT.\n    \
+      \    \"\"\"\n\n        if not self.enable:\n            return\n\n        frequency\
+      \ = self.read_frequency(msg)\n\n        if frequency is None:\n            return\n\
+      \n        segment = self.frequency_to_segment(\n            frequency\n    \
+      \    )\n\n        if segment is None:\n            print(\n                \"\
+      Stitcher: LO poza zakresem: {} Hz\".format(\n                    frequency\n\
+      \                ),\n                flush=True\n            )\n           \
+      \ return\n\n        with self.lock:\n            # Powrot z ostatniego segmentu\
+      \ do pierwszego\n            # oznacza rozpoczecie nastepnego sweepu.\n    \
+      \        if (\n                segment == 0\n                and self.previous_segment\n\
+      \                == self.num_segments - 1\n            ):\n                self.start_new_sweep()\n\
+      \n            self.current_lo = frequency\n            self.current_segment\
+      \ = segment\n            self.previous_segment = segment\n\n            # Podczas\
+      \ przestrajania pokazujemy znacznik.\n            self.show_cursor(segment)\n\
+      \n            # Przejscie do odrzucania ramek.\n            self.state = \"\
+      SETTLING\"\n\n            self.settle_counter = 0\n            self.collect_counter\
+      \ = 0\n\n            self.accumulator.fill(0.0)\n\n        print(\n        \
+      \    \"TUNE: {:.3f} GHz, segment {}/{}. \"\n            \"Nie zbieram danych.\"\
+      .format(\n                frequency / 1e9,\n                segment + 1,\n \
+      \               self.num_segments\n            ),\n            flush=True\n\
+      \        )\n\n    # =========================================================\n\
+      \    # ZAPIS ZMIERZONEGO FRAGMENTU\n    # =========================================================\n\
+      \n    def finish_segment(self):\n        \"\"\"\n        Oblicza srednia z zebranych\
+      \ ramek i zapisuje\n        jeden fragment do pelnego wykresu.\n        \"\"\
+      \"\n\n        if self.collect_counter <= 0:\n            return\n\n        averaged_fft\
+      \ = (\n            self.accumulator\n            / float(self.collect_counter)\n\
+      \        ).astype(np.float32)\n\n        start_bin = (\n            self.current_segment\n\
+      \            * self.fft_size\n        )\n\n        stop_bin = (\n          \
+      \  start_bin\n            + self.fft_size\n        )\n\n        # Zastapienie\
+      \ odpowiedniej czesci wykresu.\n        self.spectrum[\n            start_bin:stop_bin\n\
+      \        ] = averaged_fft\n\n        self.segment_ready[\n            self.current_segment\n\
+      \        ] = True\n\n        ready_count = int(\n            np.count_nonzero(\n\
+      \                self.segment_ready\n            )\n        )\n\n        progress\
+      \ = (\n            100.0\n            * ready_count\n            / float(self.num_segments)\n\
+      \        )\n\n        print(\n            \"ZAPIS: {:.3f} GHz, segment {}/{},\
+      \ \"\n            \"postep {:.1f}%\".format(\n                self.current_lo\
+      \ / 1e9,\n                self.current_segment + 1,\n                self.num_segments,\n\
+      \                progress\n            ),\n            flush=True\n        )\n\
+      \n    # =========================================================\n    # GLOWNA\
+      \ FUNKCJA PRZETWARZAJACA\n    # =========================================================\n\
+      \n    def work(self, input_items, output_items):\n        input_vectors = input_items[0]\n\
+      \n        # Wyjscie 0: szerokie widmo.\n        spectrum_output = output_items[0]\n\
+      \n        # Wyjscie 1: znacznik przestrajania.\n        cursor_output = output_items[1]\n\
+      \n        number_of_items = min(\n            len(input_vectors),\n        \
+      \    len(spectrum_output),\n            len(cursor_output)\n        )\n\n  \
+      \      for item_index in range(number_of_items):\n\n            with self.lock:\n\
+      \n                if self.enable:\n\n                    # ======================================\n\
+      \                    # SETTLING\n                    # ======================================\n\
+      \                    # LO zostalo zmienione.\n                    # Ramka FFT\
+      \ jest odrzucana.\n                    if self.state == \"SETTLING\":\n    \
+      \                    self.settle_counter += 1\n\n                        if\
+      \ (\n                            self.settle_counter\n                     \
+      \       >= self.discard_frames\n                        ):\n               \
+      \             # LO jest ju\u017C stabilne.\n                            self.state\
+      \ = \"COLLECTING\"\n\n                            self.collect_counter = 0\n\
+      \                            self.accumulator.fill(0.0)\n\n                \
+      \            # Znacznik znika podczas odbierania.\n                        \
+      \    self.hide_cursor()\n\n                            print(\n            \
+      \                    \"ODBIERANIE: {:.3f} GHz. \"\n                        \
+      \        \"Zbieram {} ramek FFT.\".format(\n                               \
+      \     self.current_lo / 1e9,\n                                    self.average_frames\n\
+      \                                ),\n                                flush=True\n\
+      \                            )\n\n                    # ======================================\n\
+      \                    # COLLECTING\n                    # ======================================\n\
+      \                    # Trwa odbieranie i u\u015Brednianie FFT.\n           \
+      \         elif self.state == \"COLLECTING\":\n                        self.accumulator\
+      \ += (\n                            input_vectors[item_index]\n            \
+      \            )\n\n                        self.collect_counter += 1\n\n    \
+      \                    if (\n                            self.collect_counter\n\
+      \                            >= self.average_frames\n                      \
+      \  ):\n                            # Zapis zmierzonego fragmentu.\n        \
+      \                    self.finish_segment()\n\n                            #\
+      \ Upewniamy si\u0119, \u017Ce znacznik\n                            # pozostaje\
+      \ ukryty.\n                            self.hide_cursor()\n\n              \
+      \              # Czekamy na nast\u0119pne LO.\n                            self.state\
+      \ = \"HOLD\"\n\n                            print(\n                       \
+      \         \"KONIEC ODBIERANIA: {:.3f} GHz. \"\n                            \
+      \    \"Fragment zapisany.\".format(\n                                    self.current_lo\
+      \ / 1e9\n                                ),\n                              \
+      \  flush=True\n                            )\n\n                    # ======================================\n\
+      \                    # HOLD\n                    # ======================================\n\
+      \                    # Brak zbierania do czasu kolejnego LO.\n             \
+      \       elif self.state == \"HOLD\":\n                        pass\n\n     \
+      \               # ======================================\n                 \
+      \   # IDLE\n                    # ======================================\n \
+      \                   # Brak pierwszej cz\u0119stotliwo\u015Bci lub\n        \
+      \            # pomiar zosta\u0142 zatrzymany.\n                    elif self.state\
+      \ == \"IDLE\":\n                        pass\n\n                # Wysy\u0142\
+      anie aktualnego widma do GUI.\n                spectrum_output[item_index][:]\
+      \ = (\n                    self.spectrum\n                )\n\n            \
+      \    # Wysy\u0142anie znacznika do GUI.\n                cursor_output[item_index][:]\
+      \ = (\n                    self.cursor\n                )\n\n        return\
+      \ number_of_items"
+    affinity: ''
+    alias: ''
+    average_frames: '20'
+    comment: ''
+    cursor_level: '10'
+    cursor_width: '8'
+    discard_frames: '10'
+    enable: sweep_enable
+    fft_size: '1024'
+    initial_level: '-140'
+    lo_step: '40000000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    start_lo: '1020000000'
+    stop_lo: '5980000000'
+  states:
+    _io_cache: '(''Realtime Spectrum Stitcher'', ''blk'', [(''fft_size'', ''1024''),
+      (''start_lo'', ''1020000000''), (''stop_lo'', ''5980000000''), (''lo_step'',
+      ''40000000''), (''discard_frames'', ''10''), (''average_frames'', ''20''), (''enable'',
+      ''True''), (''initial_level'', ''-140.0''), (''cursor_level'', ''10.0''), (''cursor_width'',
+      ''8'')], [(''0'', ''float'', 1024), (''lo'', ''message'', 1)], [(''0'', ''float'',
+      128000), (''1'', ''float'', 128000)], ''\n    Realtime Spectrum Stitcher dla
+      ADRV9009.\n\n    Wejscie strumieniowe:\n        float[fft_size]\n        Jeden
+      fragment FFT po przeliczeniu na dB.\n\n    Wejscie wiadomosciowe:\n        lo\n        Slownik
+      PMT:\n        {"frequency": "1020000000"}\n\n    Wyjscie 0:\n        Sklejone
+      widmo calego zakresu.\n\n    Wyjscie 1:\n        Znacznik aktualnej pozycji
+      przestrajania.\n\n    Stany:\n        IDLE\n            Oczekiwanie na pierwsza
+      czestotliwosc LO.\n\n        SETTLING\n            LO zostalo zmienione.\n            Ramki
+      FFT sa odrzucane.\n\n        COLLECTING\n            LO jest stabilne.\n            Ramki
+      FFT sa zbierane i usredniane.\n\n        HOLD\n            Fragment zostal zapisany.\n            Blok
+      czeka na nastepne LO.\n    '', [''average_frames'', ''cursor_level'', ''cursor_width'',
+      ''discard_frames'', ''enable'', ''fft_size'', ''initial_level'', ''lo_step'',
+      ''start_lo'', ''stop_lo''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1960, 976.0]
+    rotation: 0
+    state: enabled
+- name: fft_vxx_0_1
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: '1024'
+    forward: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.blackmanharris(1024)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 568.0]
+    rotation: 0
+    state: enabled
+- name: fosphor_qt_sink_c_1
+  id: fosphor_qt_sink_c
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    freq_center: '0'
+    freq_span: samp_rate
+    gui_hint: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    wintype: window.WIN_BLACKMAN_hARRIS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 384.0]
+    rotation: 0
+    state: enabled
+- name: iio_attr_sink_0
+  id: iio_attr_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    attr_type: '0'
+    channel: altvoltage0
+    comment: ''
+    device: adrv9009-phy
+    output: 'True'
+    uri: ip:169.254.59.68
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [720, 1208.0]
+    rotation: 0
+    state: enabled
+- name: iio_device_source_0
+  id: iio_device_source
+  parameters:
+    affinity: ''
+    alias: ''
+    buffer_size: '32768'
+    channels: '["voltage0_i", "voltage0_q"]'
+    comment: ''
+    decimation: '1'
+    device: axi-adrv9009-rx-hpc
+    device_phy: adrv9009-phy
+    len_tag_key: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    params: '[]'
+    uri: ip:169.254.59.68
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [96, 600.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 576.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_vector_sink_f_0
+  id: qtgui_vector_sink_f
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '0.2'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '2'
+    ref_level: '0'
+    showports: 'False'
+    update_time: '0.10'
+    vlen: '128000'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    x_axis_label: '"x-Axis"'
+    x_start: '1000000000'
+    x_step: '39062.5'
+    x_units: '""'
+    y_axis_label: '"y-Axis"'
+    y_units: '""'
+    ymax: '50'
+    ymin: '-150'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2552, 1008.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_waterfall_sink_x_0
+  id: qtgui_waterfall_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '0'
+    color10: '0'
+    color2: '0'
+    color3: '0'
+    color4: '0'
+    color5: '0'
+    color6: '0'
+    color7: '0'
+    color8: '0'
+    color9: '0'
+    comment: ''
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    int_max: '0'
+    int_min: '-60'
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    showports: 'False'
+    type: complex
+    update_time: '0.10'
+    wintype: window.WIN_BLACKMAN_hARRIS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [784, 720.0]
+    rotation: 0
+    state: disabled
+
+connections:
+- [blocks_complex_to_mag_squared_0, '0', blocks_nlog10_ff_0, '0']
+- [blocks_float_to_complex_0, '0', blocks_stream_to_vector_0, '0']
+- [blocks_float_to_complex_0, '0', fosphor_qt_sink_c_1, '0']
+- [blocks_float_to_complex_0, '0', qtgui_freq_sink_x_0, '0']
+- [blocks_float_to_complex_0, '0', qtgui_waterfall_sink_x_0, '0']
+- [blocks_message_strobe_0, strobe, blocks_message_debug_0, print]
+- [blocks_message_strobe_0, strobe, epy_block_0, tick]
+- [blocks_nlog10_ff_0, '0', epy_block_1, '0']
+- [blocks_short_to_float_0, '0', blocks_float_to_complex_0, '0']
+- [blocks_short_to_float_0_0, '0', blocks_float_to_complex_0, '1']
+- [blocks_stream_to_vector_0, '0', fft_vxx_0_1, '0']
+- [epy_block_0, freq, blocks_message_debug_0, print]
+- [epy_block_0, freq, epy_block_1, lo]
+- [epy_block_0, freq, iio_attr_sink_0, attr]
+- [epy_block_1, '0', qtgui_vector_sink_f_0, '0']
+- [epy_block_1, '1', qtgui_vector_sink_f_0, '1']
+- [fft_vxx_0_1, '0', blocks_complex_to_mag_squared_0, '0']
+- [iio_device_source_0, '0', blocks_short_to_float_0, '0']
+- [iio_device_source_0, '1', blocks_short_to_float_0_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
